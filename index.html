@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Are You Ready?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Arial Black", system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #444 0, #000 55%);
+      color: #f5f5f5;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(135deg, rgba(255, 0, 0, 0.18), transparent),
+                        linear-gradient(-135deg, rgba(0, 0, 0, 0.75), transparent);
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(10, 10, 10, 0.95);
+      border-radius: 18px;
+      padding: 36px 30px 40px;
+      max-width: 520px;
+      width: 95%;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.05),
+        0 35px 60px rgba(0, 0, 0, 0.9);
+      text-align: center;
+    }
+
+    .card-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card-header img {
+      width: 230px;
+      height: 230px;
+      border-radius: 28px;
+      object-fit: cover;
+      border: 3px solid #ff3040;
+      box-shadow: 0 0 18px rgba(255, 48, 64, 0.8);
+    }
+
+    .tag {
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #ff3040;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      margin-top: 4px;
+      color: #cfcfcf;
+      opacity: 0.8;
+    }
+
+    .question {
+      margin: 22px 0 30px;
+      font-size: 1.3rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      transition: all 0.2s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    button {
+      padding: 14px 34px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff3040, #b00017);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(255, 48, 64, 0.6);
+    }
+
+    #yesBtn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 26px rgba(255, 48, 64, 0.8);
+    }
+
+    #noBtn {
+      background: transparent;
+      color: #f5f5f5;
+      border-color: rgba(245, 245, 245, 0.35);
+    }
+
+    #noBtn:hover {
+      border-color: #ff3040;
+      color: #ff3040;
+      transform: translateY(-1px);
+    }
+
+    .hint {
+      margin-top: 18px;
+      font-size: 0.95rem;
+      color: #808080;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px;
+      }
+
+      .card {
+        padding: 22px 18px 26px;
+        max-width: 100%;
+      }
+
+      .card-header img {
+        width: 190px;
+        height: 190px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .subtitle {
+        font-size: 0.95rem;
+      }
+
+      .question {
+        font-size: 1.1rem;
+        margin: 18px 0 24px;
+      }
+
+      .btn-group {
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        padding: 11px 22px;
+        font-size: 0.95rem;
+      }
+
+      #noBtn {
+        /* keep it big and tappable on phones */
+        min-width: 120px;
+        padding: 12px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <div class="card">
+    <div class="card-header">
+      <img src="gang.jpg" alt="Gang vibes" />
+      <div class="tag">Gang Only</div>
+      <h1>ARE YOU READY?</h1>
+      <p class="subtitle">Answer carefully. There is no going back.</p>
+    </div>
+
+    <p class="question">Choose wisely, <span style="color:#ff3040;">yes or no</span>?</p>
+
+    <div class="btn-group" id="btnGroup">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <p class="hint">real ones know the right answer.</p>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const btnGroup = document.getElementById("btnGroup");
+
+    // When she clicks YES, go to the next page
+    yesBtn.addEventListener("click", () => {
+      window.location.href = "next.html";
+    });
+
+    // Make the NO button run around the whole screen
+    function moveNoButton() {
+      const padding = 40; // keep it away from the very edges
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+
+      // Once it starts running, make it fixed on the screen
+      noBtn.style.position = "fixed";
+      noBtn.style.zIndex = "3";
+
+      const noRect = noBtn.getBoundingClientRect();
+      const btnWidth = noRect.width || 120;
+      const btnHeight = noRect.height || 40;
+
+      const maxX = viewportWidth - btnWidth - padding;
+      const maxY = viewportHeight - btnHeight - padding;
+      const minX = padding;
+      const minY = padding;
+
+      const randomX = Math.random() * (maxX - minX) + minX;
+      const randomY = Math.random() * (maxY - minY) + minY;
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    }
+
+    // Initial position: right next to YES (visible)
+    window.addEventListener("load", () => {
+      const groupRect = btnGroup.getBoundingClientRect();
+      noBtn.style.left = groupRect.right - noBtn.offsetWidth + "px";
+      noBtn.style.top = groupRect.top + "px";
+    });
+
+    // Whenever she tries to hover or click NO, it jumps somewhere else
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      moveNoButton();
+    });
+  </script>
+</body>
+</html>
